@@ -21,7 +21,7 @@ export function FlowExplorer({ nodes, label, initialId, accent }: FlowExplorerPr
 
   return (
     <div className="flow" style={style}>
-      <p className="flow-hint">Clique em cada etapa para ver os detalhes.</p>
+      <p className="mb-[.9rem] text-[.9rem] text-[var(--muted)]">Clique em cada etapa para ver os detalhes.</p>
 
       <ol className="flow-track" aria-label={label}>
         {nodes.map((node, index) => (
@@ -33,7 +33,7 @@ export function FlowExplorer({ nodes, label, initialId, accent }: FlowExplorerPr
               aria-controls={detailId}
               onClick={() => setSelectedId(node.id)}
             >
-              <span className="flow-index" aria-hidden="true">
+              <span className="font-[family-name:var(--font-mono)] text-[.72rem] text-[var(--muted)]" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="flow-visual" aria-hidden="true">
@@ -45,8 +45,8 @@ export function FlowExplorer({ nodes, label, initialId, accent }: FlowExplorerPr
                   </span>
                 )}
               </span>
-              <span className="flow-name">{node.name}</span>
-              <span className="flow-role">{node.role}</span>
+              <span className="text-base font-bold leading-[1.2]">{node.name}</span>
+              <span className="text-[.8rem] leading-[1.3] text-[var(--muted)]">{node.role}</span>
             </button>
             {index < nodes.length - 1 && (
               <span className="flow-link" aria-hidden="true">
@@ -60,13 +60,13 @@ export function FlowExplorer({ nodes, label, initialId, accent }: FlowExplorerPr
       <div className="flow-detail" id={detailId} aria-live="polite">
         <div className="flow-detail-inner" key={selected.id}>
           <div>
-            <p className="flow-kicker">
+            <p className="font-[family-name:var(--font-mono)] text-[.78rem] tracking-[.04em] uppercase text-[var(--muted)]">
               {selected.name} · {selected.role}
             </p>
             <p className="flow-title">{selected.title}</p>
-            <p className="flow-desc">{selected.description}</p>
+            <p className="mt-[.6rem] text-[var(--ink-soft)]">{selected.description}</p>
           </div>
-          <ul className="flow-points">
+          <ul className="flow-points grid content-start gap-[.65rem]">
             {selected.points.map((point) => (
               <li key={point}>
                 <Icon name="check" size={18} />

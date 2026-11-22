@@ -23,18 +23,18 @@ export function TechStack() {
 
   return (
     <section id="tecnologias" className="section" aria-labelledby="tecnologias-titulo">
-      <div className="container">
-        <header className="section-head" data-reveal>
+      <div className="mx-auto w-[min(1160px,calc(100%_-_2.5rem))] max-[600px]:w-[calc(100%_-_2rem)] max-[360px]:w-[calc(100%_-_1.5rem)]">
+        <header className="max-w-[44rem] mb-[clamp(2rem,5vw,3.5rem)]" data-reveal>
           <p className="eyebrow">
             <span>03</span> Tecnologias
           </p>
           <h2 id="tecnologias-titulo">O que uso para construir</h2>
-          <p className="section-lead">
+          <p className="section-lead mt-4 text-[1.12rem] text-[var(--ink-soft)]">
             Tudo aqui está nos meus projetos, em código real. Cada card mostra onde a tecnologia é usada.
           </p>
         </header>
 
-        <div className="filters" role="group" aria-label="Filtrar por categoria" data-reveal>
+        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria" data-reveal>
           {filters.map((item) => (
             <button
               key={item}
@@ -65,7 +65,7 @@ export function TechStack() {
                 <h3>{tech.label}</h3>
                 <p>{tech.note}</p>
               </div>
-              <ul className="used-in" aria-label={`${tech.label} é usado em`}>
+              <ul className="used-in col-span-full flex flex-wrap gap-[.4rem]" aria-label={`${tech.label} é usado em`}>
                 {usedIn.map((project) => (
                   <li key={project.id} style={{ '--c': project.accent } as CSSVars}>
                     <i aria-hidden="true" />

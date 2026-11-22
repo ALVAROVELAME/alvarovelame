@@ -24,7 +24,7 @@ export function TechLogo({ tech, size = 28, label = false, decorative = false }:
 
   const tile = (
     <span className="logo-tile" style={{ '--size': `${size}px` } as CSSVars} {...tileProps}>
-      {failed ? (
+      {failed || !info.src ? (
         <span className="logo-fallback">{info.label.slice(0, 2)}</span>
       ) : (
         <img

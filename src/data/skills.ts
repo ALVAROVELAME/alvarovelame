@@ -19,7 +19,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'DevOps',
     icon: 'zap',
-    items: ['Docker e Compose', 'Nginx', "Certbot / Let's Encrypt", 'GitHub Actions', 'Vercel'],
+    items: ['Oracle Cloud · APIs e bancos', 'Docker e Compose', 'Nginx', "Certbot / Let's Encrypt", 'GitHub Actions', 'Vercel · frontends'],
   },
   {
     title: 'Segurança',

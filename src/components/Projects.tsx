@@ -9,11 +9,11 @@ import { ProjectPreview } from './ProjectMockups';
 import { TechLogo } from './TechLogo';
 
 const stackGroups: Array<[keyof ProjectStack, string]> = [
-  ['frontend', 'Frontend'],
-  ['backend', 'Backend'],
+  ['backend', 'Backend e API'],
   ['data', 'Dados'],
   ['infra', 'Infra e deploy'],
   ['quality', 'Qualidade'],
+  ['frontend', 'Frontend'],
 ];
 
 function ProjectPanel({ project }: { project: Project }) {
@@ -35,8 +35,8 @@ function ProjectPanel({ project }: { project: Project }) {
             {project.status}
           </span>
           <h3>{project.name}</h3>
-          <p className="panel-tagline">{project.tagline}</p>
-          <p className="panel-desc">{project.description}</p>
+          <p className="mt-[.4rem] text-[1.1rem] font-semibold text-[var(--ink)]">{project.tagline}</p>
+          <p className="mt-3 text-[var(--ink-soft)]">{project.description}</p>
 
           <ul className="highlights">
             {project.highlights.map((item) => (
@@ -61,7 +61,7 @@ function ProjectPanel({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="panel-block">
+      <div className="mt-[clamp(2rem,4vw,3rem)]">
         <h4 className="panel-subtitle">Arquitetura</h4>
         <FlowExplorer
           key={project.id}
@@ -71,9 +71,9 @@ function ProjectPanel({ project }: { project: Project }) {
         />
       </div>
 
-      <div className="panel-block">
+      <div className="mt-[clamp(2rem,4vw,3rem)]">
         <h4 className="panel-subtitle">Stack</h4>
-        <dl className="stack-grid">
+        <dl className="grid gap-[.9rem]">
           {stackGroups.map(([key, label]) => {
             const list = project.stack[key];
             if (list.length === 0) return null;
@@ -81,7 +81,7 @@ function ProjectPanel({ project }: { project: Project }) {
               <div className="stack-row" key={key}>
                 <dt>{label}</dt>
                 <dd>
-                  <ul className="logo-list">
+                  <ul className="flex flex-wrap gap-2">
                     {list.map((tech) => (
                       <li key={tech}>
                         <TechLogo tech={tech} size={22} label />
@@ -124,15 +124,14 @@ export function Projects() {
 
   return (
     <section id="projetos" className="section" aria-labelledby="projetos-titulo">
-      <div className="container">
-        <header className="section-head" data-reveal>
+      <div className="mx-auto w-[min(1160px,calc(100%_-_2.5rem))] max-[600px]:w-[calc(100%_-_2rem)] max-[360px]:w-[calc(100%_-_1.5rem)]">
+        <header className="max-w-[44rem] mb-[clamp(2rem,5vw,3.5rem)]" data-reveal>
           <p className="eyebrow">
             <span>01</span> Projetos
           </p>
-          <h2 id="projetos-titulo">Sistemas completos, do frontend ao deploy</h2>
-          <p className="section-lead">
-            Escolha um projeto para ver a interface, a arquitetura e a stack. Cada um tem frontend em React +
-            TypeScript e uma API própria.
+          <h2 id="projetos-titulo">Aplicações que resolvem problemas reais</h2>
+          <p className="section-lead mt-4 text-[1.12rem] text-[var(--ink-soft)]">
+            Explore como cada projeto conecta interface, API, dados e infraestrutura — e conheça as decisões por trás de cada camada.
           </p>
         </header>
 
@@ -160,18 +159,18 @@ export function Projects() {
                 onKeyDown={(event) => onKeyDown(event, index)}
                 onPointerMove={spotlight}
               >
-                <span className="tab-top">
+                <span className="flex items-center justify-between">
                   <span className="tab-index" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="tab-logos" aria-hidden="true">
+                  <span className="flex gap-[.3rem]" aria-hidden="true">
                     {logos.map((tech) => (
                       <TechLogo key={tech} tech={tech} size={18} decorative />
                     ))}
                   </span>
                 </span>
                 <span className="tab-name">{project.name}</span>
-                <span className="tab-tagline">{project.tagline}</span>
+                <span className="text-[.92rem] leading-[1.35] text-[var(--muted)]">{project.tagline}</span>
               </button>
             );
           })}

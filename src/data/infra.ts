@@ -1,5 +1,12 @@
 import type { FlowNode } from '../types';
 
+export const infrastructure: FlowNode[] = [
+  { id: 'entrada', name: 'Entrada', role: 'HTTPS', icon: 'lock', tech: ['nginx', 'letsencrypt'], title: 'Uma entrada segura para as APIs', description: 'O Nginx recebe a requisição e a encaminha para a API certa. O Certbot renova os certificados HTTPS automaticamente.', points: ['Portas públicas 80 e 443', 'Certificados renovados automaticamente', 'Interfaces hospedadas na Vercel a partir do GitHub'] },
+  { id: 'apis', name: 'APIs', role: 'VM de aplicação', icon: 'api', tech: ['docker'], title: 'Três APIs em containers separados', description: 'Na primeira VM, cada API recebe tráfego pelo Nginx e tem seus próprios limites de memória.', points: ['AgroGestor: 400 MiB RAM / 800 MiB com swap', 'CtOperacional e Insumos: 256 MiB RAM / 512 MiB com swap cada', 'Portas 3000–3002 ligadas a 127.0.0.1 em redes bridge', 'Reinício unless-stopped; Insumos usa always'] },
+  { id: 'dados', name: 'Dados', role: 'VM separada', icon: 'database', tech: ['mariadb', 'mongodb'], title: 'Os dados ficam em outra máquina', description: 'As APIs acessam os bancos pela rede interna. Cada banco roda em seu próprio container.', points: ['MariaDB 11: 450 MiB RAM / ~900 MiB com swap', 'MongoDB 8: 400 MiB RAM / 800 MiB com swap', 'Ambos usam reinício unless-stopped', 'systemd e cron cuidam de logs, temporários e disco'] },
+  { id: 'cloud', name: 'Oracle Cloud', role: 'Duas VMs Linux', icon: 'server', tech: ['oraclecloud'], title: 'APIs e bancos hospedados na Oracle Cloud', description: 'Duas VMs Ubuntu na Oracle Cloud separam a aplicação dos dados e se comunicam internamente.', points: ['Ubuntu 22.04 LTS em KVM', 'Cada VM: 2 vCPUs, 956 MiB RAM, 2 GiB swap e 45 GB de disco', 'Mais de três meses de atividade contínua registrados na VM de dados'] },
+];
+
 export const pipeline: FlowNode[] = [
   {
     id: 'push',
@@ -24,9 +31,10 @@ export const pipeline: FlowNode[] = [
     tech: ['githubactions'],
     title: 'Pipeline que roda sozinho',
     description:
-      'O workflow é acionado pelo push. Na CtOperacional API, os testes rodam primeiro e o deploy só continua se todos passarem.',
+      'O workflow é acionado pelo push. Nas APIs AgroGestor e CtOperacional, o deploy depende da aprovação dos testes.',
     points: [
       'xUnit com banco SQLite isolado por teste (.NET)',
+      'JUnit e Testcontainers com MariaDB para a API Java',
       'Jest + Supertest e Node.js Test Runner (Node.js)',
       'Cobertura gerada com Coverlet na API em .NET',
     ],
@@ -69,12 +77,12 @@ export const pipeline: FlowNode[] = [
     tech: ['docker'],
     title: 'Cada API isolada e controlada',
     description:
-      'Cada API roda no próprio container, com limite de CPU e memória, reinício automático e rotação de logs, para que um serviço não afete os demais na mesma VM.',
+      'Cada API roda em seu próprio container, com limite de memória, política de reinício e portas vinculadas à interface local da VM.',
     points: [
-      'Reinício automático (unless-stopped)',
-      'Healthcheck configurado',
-      'Logs com rotação (json-file)',
-      'Porta publicada apenas no loopback da VM',
+      'AgroGestor: 400 MiB de RAM e 800 MiB com swap',
+      'CtOperacional e Insumos: 256 MiB de RAM e 512 MiB com swap cada',
+      'AgroGestor e CtOperacional: unless-stopped; Insumos: always',
+      'Portas 3000, 3001 e 3002 publicadas apenas em 127.0.0.1',
     ],
   },
   {

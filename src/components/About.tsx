@@ -5,28 +5,27 @@ import { Icon } from './Icons';
 export function About() {
   return (
     <section id="sobre" className="section section-alt" aria-labelledby="sobre-titulo">
-      <div className="container about-grid">
+      <div className="mx-auto w-[min(1160px,calc(100%_-_2.5rem))] max-[600px]:w-[calc(100%_-_2rem)] max-[360px]:w-[calc(100%_-_1.5rem)] about-grid">
         <div data-reveal>
           <p className="eyebrow">
             <span>04</span> Sobre
           </p>
-          <h2 id="sobre-titulo">Do problema real ao sistema no ar</h2>
-          <p className="about-text">
-            Sou desenvolvedor e gosto de ver o sistema inteiro funcionando: da tela que a pessoa usa até a API, o
-            banco de dados e o pipeline que coloca tudo no ar.
+          <h2 id="sobre-titulo">Visão completa, da ideia à entrega</h2>
+          <p className="mt-[1.1rem] text-[1.08rem] text-[var(--ink-soft)]">
+            Sou desenvolvedor full stack e trabalho conectando as peças de uma aplicação: entendo o problema, construo
+            a interface e a API, organizo os dados e preparo a publicação. Essa visão ajuda a tomar decisões considerando o produto inteiro.
           </p>
-          <p className="about-text">
-            Meus projetos nasceram de problemas do dia a dia — controlar um rebanho leiteiro, organizar o estoque de
-            insumos, acompanhar tarefas operacionais. Todos têm frontend em React + TypeScript e uma API própria, em
-            tecnologias diferentes: Java com Spring Boot, C# com .NET 8 e Node.js com Fastify.
+          <p className="mt-[1.1rem] text-[1.08rem] text-[var(--ink-soft)]">
+            Meus projetos partem de necessidades concretas: gestão de rebanho leiteiro, controle de estoque e organização
+            de tarefas. Neles, aplico React e TypeScript ao lado de APIs em Java com Spring Boot, C# com .NET e Node.js com Fastify.
           </p>
-          <p className="about-text">
-            Faço questão de que o que eu construo seja utilizável por todo mundo: contraste forte, navegação por
-            teclado, suporte a leitores de tela e respeito às preferências do sistema.
+          <p className="mt-[1.1rem] text-[1.08rem] text-[var(--ink-soft)]">
+            Também cuido de testes, acessibilidade e automação de deploy para que a solução seja mais fácil de usar,
+            manter e evoluir. Gosto de aprender, investigar problemas e transformar esse aprendizado em entregas úteis.
           </p>
         </div>
 
-        <ul className="principles">
+        <ul className="grid gap-4">
           {profile.principles.map((principle) => (
             <li key={principle.title} className="principle spot" onPointerMove={spotlight} data-reveal>
               <span className="icon-tile">

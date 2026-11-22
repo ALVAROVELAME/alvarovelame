@@ -97,10 +97,10 @@ function Mock({ id }: { id: string }) {
 
 export function ProjectPreview({ project }: { project: Project }) {
   return (
-    <figure className="preview">
+    <figure className="preview min-w-0">
       <div className="browser">
-        <div className="browser-bar" aria-hidden="true">
-          <span className="browser-dots">
+        <div className="flex items-center gap-3 border-b border-solid border-[var(--line)] px-[.8rem] py-[.6rem]" aria-hidden="true">
+          <span className="browser-dots flex gap-[.35rem]">
             <i />
             <i />
             <i />
@@ -109,7 +109,7 @@ export function ProjectPreview({ project }: { project: Project }) {
         </div>
         {project.screenshot ? (
           <img
-            className="browser-shot"
+            className="block h-auto w-full"
             src={project.screenshot}
             alt={`Captura de tela do ${project.name}`}
             loading="lazy"

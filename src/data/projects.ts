@@ -1,8 +1,5 @@
 import type { Project } from '../types';
 
-const GITHUB = 'https://github.com/ALVAROVELAME';
-
-// TODO: troque os links "GITHUB" pelo link exato de cada repositório de frontend.
 // TODO: para usar capturas reais, salve em public/projetos/ e preencha `screenshot` (ex.: '/projetos/agrogestor.png').
 export const projects: Project[] = [
   {
@@ -10,22 +7,23 @@ export const projects: Project[] = [
     name: 'AgroGestor',
     tagline: 'Gestão moderna de rebanho leiteiro',
     description:
-      'Plataforma web que substitui cadernos e planilhas no controle do rebanho: cadastro de animais, produção, relatórios e backup, com contas por usuário e dados isolados por conta.',
+      'Aplicação para organizar o rebanho leiteiro, acompanhar ordenhas e eventos, registrar receitas e despesas e reunir informações em relatórios.',
     status: 'Em produção',
     accent: '#22c55e',
     previewUrl: 'agrogestor-br.vercel.app',
     highlights: [
-      'Painel com 4 abas, KPIs, ranking de produção e relatórios para impressão',
-      'Command Palette (Ctrl+K), tema claro/escuro e backup local em JSON',
-      'Acessibilidade com contraste AAA, foco por teclado e testes com NVDA e VoiceOver',
-      'Termos de Uso e Política de Privacidade em conformidade com a LGPD',
+      'Cadastre animais e acompanhe indicadores e produção do rebanho',
+      'Organize ordenhas, tarefas, saúde e reprodução em um só lugar',
+      'Registre receitas e despesas e acompanhe o resumo financeiro',
+      'Filtre relatórios e baixe uma planilha Excel com dados de gestão',
+      'Importe e exporte o rebanho em JSON e acesse sua conta com recuperação de senha',
     ],
     stack: {
-      frontend: ['react', 'typescript', 'vite', 'reactrouter', 'axios', 'css3'],
-      backend: ['java', 'springboot', 'jwt', 'swagger'],
-      data: ['mariadb'],
-      infra: ['docker', 'nginx', 'letsencrypt', 'githubactions', 'vercel'],
-      quality: ['eslint'],
+      frontend: ['react', 'typescript', 'vite', 'reactrouter', 'axios', 'css3', 'tailwindcss', 'exceljs'],
+      backend: ['java', 'springboot', 'springsecurity', 'springmail', 'jwt', 'bcrypt', 'swagger'],
+      data: ['mariadb', 'springdata', 'hibernate'],
+      infra: ['oraclecloud', 'docker', 'nginx', 'letsencrypt', 'githubactions', 'vercel', 'maven'],
+      quality: ['eslint', 'vitest', 'testinglibrary', 'jsdom', 'junit', 'mockito', 'mockmvc', 'testcontainers', 'jacoco'],
     },
     featuredNodeId: 'api',
     architecture: [
@@ -37,11 +35,11 @@ export const projects: Project[] = [
         tech: [],
         title: 'Interface responsiva e acessível',
         description:
-          'O produtor acessa pelo computador, tablet ou celular. A interface funciona só com teclado, com leitores de tela e respeita o tema do sistema.',
+          'O produtor acessa o painel pelo computador, tablet ou celular, com recursos de navegação por teclado e preferência de tema.',
         points: [
-          'Tema claro e escuro automáticos',
-          'Contraste verificado, AAA nos textos',
-          'Testado com NVDA, VoiceOver e zoom de 200%',
+          'Tema claro e escuro',
+          'Controles identificados e navegação por teclado',
+          'Suporte à preferência por movimento reduzido',
         ],
       },
       {
@@ -55,8 +53,9 @@ export const projects: Project[] = [
           'Aplicação de página única publicada na Vercel. O Axios envia o token JWT em todas as chamadas e, ao receber um 401, limpa a sessão e leva o usuário ao login.',
         points: [
           'React Router com guards de rota pública e protegida',
-          'Cópia local dos animais como fallback offline',
-          'Exportação e importação de backup em JSON',
+          'Dados de gestão carregados e salvos pela API',
+          'Backup de animais em JSON e relatórios em Excel com ExcelJS',
+          'Testes com Vitest e Testing Library usando respostas simuladas',
         ],
       },
       {
@@ -77,17 +76,17 @@ export const projects: Project[] = [
       {
         id: 'api',
         name: 'AgroGestor API',
-        role: 'Spring Boot em Docker',
+        role: 'Spring Boot 4 em Docker',
         icon: 'api',
         tech: ['java', 'springboot', 'docker'],
         title: 'API REST em camadas',
         description:
-          'Controllers recebem as requisições, services aplicam as regras de negócio e repositories (JPA/Hibernate) acessam o banco. Um filtro JWT customizado autentica cada chamada, sem sessão no servidor.',
+          'API em Java 17 e Spring Boot 4, organizada em controllers, services e repositories. Um filtro JWT autentica as requisições e os dados são associados a cada usuário.',
         points: [
-          'Cadastro com confirmação de e-mail por token expirável',
-          'Senhas com BCrypt e dados isolados por usuário',
-          'Bean Validation e tratamento global de exceções',
-          'Swagger/OpenAPI com documentação interativa',
+          'Cadastro com confirmação de e-mail e recuperação de senha por token de uso único',
+          'Rebanho, ordenhas, tarefas, eventos, financeiro e relatórios',
+          'JUnit, Mockito e MockMvc; integração com MariaDB em Testcontainers e cobertura JaCoCo',
+          'Swagger/OpenAPI, Bean Validation e tratamento global de exceções',
         ],
       },
       {
@@ -110,7 +109,7 @@ export const projects: Project[] = [
       { label: 'Ver online', href: 'https://agrogestor-br.vercel.app', icon: 'external' },
       { label: 'Swagger da API', href: 'https://agrogestor-api.duckdns.org/swagger-ui.html', icon: 'docs' },
       { label: 'Código da API', href: 'https://github.com/ALVAROVELAME/agrogestor-api', icon: 'api' },
-      { label: 'Frontend no GitHub', href: GITHUB, icon: 'github' },
+      { label: 'Frontend no GitHub', href: 'https://github.com/ALVAROVELAME/agrogestor-frontend', icon: 'github' },
     ],
   },
   {
@@ -126,14 +125,15 @@ export const projects: Project[] = [
       'Kanban com drag & drop, criação inline por coluna e painel lateral de foco',
       'Pomodoro com notificação, som (Web Audio) e contador diário',
       'Atalhos de teclado (N, /, P), Command Palette e toasts com desfazer',
-      'API com testes unitários e de integração (xUnit) em banco isolado',
+      'Frontend testado com Vitest, React Testing Library, jsdom e mocks de Axios',
+      'API testada com xUnit, WebApplicationFactory, SQLite em memória, FluentAssertions e cobertura Coverlet',
     ],
     stack: {
-      frontend: ['react', 'typescript', 'vite', 'reactrouter', 'axios', 'css3'],
-      backend: ['csharp', 'dotnet', 'jwt', 'swagger'],
+      frontend: ['react', 'typescript', 'vite', 'reactrouter', 'axios', 'css3', 'tailwindcss'],
+      backend: ['csharp', 'dotnet', 'efcore', 'jwt', 'swagger', 'mailkit', 'bcrypt'],
       data: ['mysql', 'mariadb'],
-      infra: ['docker', 'nginx', 'githubactions', 'vercel'],
-      quality: ['eslint'],
+      infra: ['oraclecloud', 'docker', 'nginx', 'letsencrypt', 'githubactions', 'vercel'],
+      quality: ['eslint', 'vitest', 'testinglibrary', 'xunit', 'sqlite', 'fluentassertions', 'coverlet'],
     },
     featuredNodeId: 'api',
     architecture: [
@@ -154,13 +154,13 @@ export const projects: Project[] = [
         role: 'React + Vite na Vercel',
         icon: 'code',
         tech: ['react', 'typescript', 'vite'],
-        title: 'SPA com contextos de React',
+        title: 'SPA com React 19, TypeScript e Tailwind CSS 4',
         description:
-          'Contextos gerenciam autenticação, tarefas e notificações. O Pomodoro é um hook que pode se vincular a uma tarefa e marcá-la como em progresso.',
+          'Contextos gerenciam autenticação, tarefas e notificações. A aplicação oferece cadastro, confirmação de e-mail e recuperação de senha; o dashboard é carregado sob demanda.',
         points: [
           'AuthContext, TarefasContext e ToastContext',
-          'Sincronização das tarefas com a API',
-          'Histórico diário de foco guardado no localStorage',
+          'Atualizações otimistas com reversão em caso de erro e cache de leitura por conta',
+          'Histórico diário de foco e backup de tarefas em JSON',
         ],
       },
       {
@@ -182,12 +182,12 @@ export const projects: Project[] = [
         tech: ['csharp', 'dotnet', 'docker'],
         title: 'API em camadas com testes',
         description:
-          'O fluxo é HTTP → Controller → Service → Repository → AppDbContext. A API cuida de cadastro, login JWT, tarefas e eventos Pomodoro.',
+          'API REST em camadas para autenticação, tarefas e eventos Pomodoro, com JWT, senhas protegidas por BCrypt e documentação Swagger.',
         points: [
-          'EF Core 8 com migrations aplicadas na inicialização',
-          'E-mail de confirmação via MailKit (SMTP com STARTTLS)',
-          'xUnit: testes unitários e de integração com SQLite em memória',
-          'Container com limite de 350 MB e 0,50 CPU, reinício automático e logs rotacionados',
+          'EF Core 8 com migrations aplicadas na inicialização por padrão',
+          'Confirmação de cadastro e recuperação de senha via MailKit/SMTP com STARTTLS',
+          'Testes unitários e de integração HTTP com banco isolado por caso',
+          'Recuperação de senha com token de uso único, expiração e limite de requisições',
         ],
       },
       {
@@ -202,13 +202,15 @@ export const projects: Project[] = [
         points: [
           'Tarefas associadas ao usuário autenticado',
           'Prioridade, prazo, status e contador de Pomodoros',
-          'Histórico do esquema versionado em migrations',
+          'Migrations versionam o esquema, incluindo a recuperação de senha',
         ],
       },
     ],
     links: [
-      { label: 'Ver online', href: 'https://ctoperacional.vercel.app', icon: 'external' },
-      { label: 'Código no GitHub', href: GITHUB, icon: 'github' },
+      { label: 'Ver online', href: 'https://ctoperacional.vercel.app/', icon: 'external' },
+      { label: 'Swagger da API', href: 'https://controle-operacional-api.duckdns.org/swagger/index.html', icon: 'docs' },
+      { label: 'Frontend no GitHub', href: 'https://github.com/ALVAROVELAME/controleoperacional-frontend', icon: 'github' },
+      { label: 'Código da API', href: 'https://github.com/ALVAROVELAME/sistema-controle-operacional-api', icon: 'api' },
     ],
   },
   {
@@ -217,21 +219,22 @@ export const projects: Project[] = [
     tagline: 'Estoque, fornecedores e movimentações',
     description:
       'Sistema para organizar insumos e fornecedores e registrar compras, vendas e ajustes de estoque, com cálculo automático de estoque e total por usuário.',
-    status: 'Em evolução',
+    status: 'Em produção',
     accent: '#f59e0b',
-    previewUrl: 'controle-de-insumos · painel',
+    previewUrl: 'ctinsumos.vercel.app',
     highlights: [
-      'API REST com Fastify, validação com Zod e documentação Swagger em /docs',
-      'Autenticação JWT com confirmação de cadastro por e-mail (SMTP)',
-      'Exclusão individual ou em lote e dados isolados por usuário',
-      'Testes HTTP e de regras de negócio com Jest, Supertest e Node.js Test Runner',
+      'Cadastre insumos e fornecedores e acompanhe compras, vendas e ajustes em um só lugar',
+      'Visualize indicadores e gráficos de estoque, compras, vendas, lucro e margem',
+      'Identifique itens que precisam de reposição com alertas de estoque',
+      'Filtre movimentações, exporte em CSV e baixe um backup em JSON',
+      'Acesse seus dados com uma conta pessoal e recupere a senha por e-mail',
     ],
     stack: {
-      frontend: ['react', 'typescript'],
-      backend: ['nodejs', 'fastify', 'zod', 'jwt', 'swagger'],
-      data: ['mongodb'],
-      infra: ['docker', 'githubactions'],
-      quality: ['jest'],
+      frontend: ['react', 'typescript', 'vite', 'reactrouter', 'axios', 'css3', 'tailwindcss'],
+      backend: ['nodejs', 'typescript', 'fastify', 'zod', 'jwt', 'bcrypt', 'swagger'],
+      data: ['mongodb', 'mongoose'],
+      infra: ['oraclecloud', 'docker', 'nginx', 'letsencrypt', 'githubactions', 'vercel'],
+      quality: ['jest', 'vitest', 'testinglibrary', 'eslint'],
     },
     featuredNodeId: 'api',
     architecture: [
@@ -249,13 +252,23 @@ export const projects: Project[] = [
       {
         id: 'frontend',
         name: 'Painel',
-        role: 'React + TypeScript',
+        role: 'React + Vite na Vercel',
         icon: 'code',
-        tech: ['react', 'typescript'],
-        title: 'Painel de insumos',
+        tech: ['react', 'typescript', 'vite'],
+        title: 'Painel integrado à API',
         description:
-          'Interface em React + TypeScript para gerenciar insumos, fornecedores e movimentações. Está em evolução para se integrar de ponta a ponta com a API.',
-        points: ['CRUD de insumos e fornecedores', 'Registro de movimentações', 'Interface em evolução contínua'],
+          'Aplicação React com rotas protegidas e serviços para consultar e gerenciar insumos, fornecedores e movimentações na API configurada.',
+        points: ['Indicadores, gráficos e alertas de reposição', 'Filtros, ordenação, exportação CSV e backup JSON', 'Cadastro, confirmação de e-mail e recuperação de senha', 'Tema claro/escuro, paleta de comandos e carregamento sob demanda'],
+      },
+      {
+        id: 'proxy',
+        name: 'Nginx + HTTPS',
+        role: 'Oracle Cloud · proxy reverso',
+        icon: 'lock',
+        tech: ['oraclecloud', 'nginx', 'letsencrypt'],
+        title: 'Acesso seguro à API',
+        description: 'O Nginx recebe as requisições HTTPS e encaminha para o container da API na VM de aplicação. O Certbot renova os certificados automaticamente.',
+        points: ['Portas públicas 80 e 443', 'API vinculada à interface local da VM', 'Certificados HTTPS com renovação automática'],
       },
       {
         id: 'api',
@@ -267,10 +280,11 @@ export const projects: Project[] = [
         description:
           'O fluxo é rotas → controllers → services → repositories → models. O Zod valida as entradas e um middleware protege as rotas com JWT.',
         points: [
-          'Cadastro com confirmação por e-mail via Nodemailer (SMTP)',
-          'Cálculo de estoque e total nas movimentações',
-          'Jest + Supertest para HTTP e Node.js Test Runner para regras de negócio',
-          'Docker em duas etapas (Node 22 Alpine), limite de 256 MB, healthcheck e logs rotacionados',
+          'Confirmação de cadastro e recuperação de senha por e-mail com Nodemailer',
+          'JWT, hash de senhas com bcryptjs e validação de entradas com Zod',
+          'Compra, venda e ajuste atualizam o estoque; operações que deixariam saldo negativo são rejeitadas',
+          'Jest + Supertest e Node.js Test Runner com dependências simuladas',
+          'Docker em duas etapas (Node 22 Alpine), 256 MiB de RAM e 512 MiB com swap; reinício always',
         ],
       },
       {
@@ -278,7 +292,7 @@ export const projects: Project[] = [
         name: 'MongoDB',
         role: 'VM de dados · rede privada',
         icon: 'database',
-        tech: ['mongodb'],
+        tech: ['mongodb', 'mongoose'],
         title: 'Persistência com Mongoose',
         description:
           'Fornecedores, insumos e movimentações são modelados com Mongoose, e cada registro pertence ao usuário autenticado.',
@@ -290,8 +304,10 @@ export const projects: Project[] = [
       },
     ],
     links: [
+      { label: 'Ver online', href: 'https://ctinsumos.vercel.app/', icon: 'external' },
+      { label: 'Swagger da API', href: 'https://controle-insumos-api.duckdns.org/docs', icon: 'docs' },
       { label: 'Código da API', href: 'https://github.com/ALVAROVELAME/controle-de-insumos-api', icon: 'api' },
-      { label: 'Painel no GitHub', href: GITHUB, icon: 'github' },
+      { label: 'Frontend no GitHub', href: 'https://github.com/ALVAROVELAME/controledeinsumos-frontend', icon: 'github' },
     ],
   },
 ];

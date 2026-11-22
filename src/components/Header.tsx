@@ -35,7 +35,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
 
   return (
     <header className="header" data-scrolled={progress > 0.005}>
-      <div className="container header-inner">
+      <div className="mx-auto w-[min(1160px,calc(100%_-_2.5rem))] max-[600px]:w-[calc(100%_-_2rem)] max-[360px]:w-[calc(100%_-_1.5rem)] flex min-h-[4.5rem] max-[600px]:min-h-16 items-center justify-between gap-4">
         <a className="brand" href="#inicio" aria-label="Alvaro Velame — ir para o início">
           <span className="brand-mark" aria-hidden="true">
             AV
@@ -60,7 +60,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           </ul>
         </nav>
 
-        <div className="header-actions">
+        <div className="flex gap-2">
           <button
             type="button"
             className="icon-btn"

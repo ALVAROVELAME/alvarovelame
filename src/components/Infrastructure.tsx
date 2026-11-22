@@ -1,4 +1,4 @@
-import { pipeline } from '../data/infra';
+import { infrastructure, pipeline } from '../data/infra';
 import { spotlight } from '../hooks/spotlight';
 import type { IconName } from '../types';
 import { FlowExplorer } from './FlowExplorer';
@@ -14,7 +14,7 @@ const pillars: Array<{ icon: IconName; title: string; text: string }> = [
   {
     icon: 'box',
     title: 'Containers com limites',
-    text: 'Cada serviço roda no próprio container, com limite de CPU e memória. Um serviço não derruba os outros na mesma máquina.',
+    text: 'As APIs e os bancos usam containers isolados, com limites de memória e políticas de reinício para um ambiente de recursos enxutos.',
   },
   {
     icon: 'lock',
@@ -31,23 +31,26 @@ const pillars: Array<{ icon: IconName; title: string; text: string }> = [
 export function Infrastructure() {
   return (
     <section id="infraestrutura" className="section section-alt" aria-labelledby="infra-titulo">
-      <div className="container">
-        <header className="section-head" data-reveal>
+      <div className="mx-auto w-[min(1160px,calc(100%_-_2.5rem))] max-[600px]:w-[calc(100%_-_2rem)] max-[360px]:w-[calc(100%_-_1.5rem)]">
+        <header className="max-w-[44rem] mb-[clamp(2rem,5vw,3.5rem)]" data-reveal>
           <p className="eyebrow">
             <span>02</span> Infraestrutura
           </p>
-          <h2 id="infra-titulo">Onde o código roda e como ele chega lá</h2>
-          <p className="section-lead">
-            As três APIs vivem em uma infraestrutura virtualizada que eu mesmo organizei: máquinas virtuais,
-            containers, proxy reverso e HTTPS.
+          <h2 id="infra-titulo">O caminho de uma requisição</h2>
+          <p className="section-lead mt-4 text-[1.12rem] text-[var(--ink-soft)]">
+            Da entrada segura até o banco de dados: explore como as APIs funcionam na Oracle Cloud.
           </p>
         </header>
 
+        <FlowExplorer nodes={infrastructure} label="Caminho de uma requisição" initialId="cloud" />
+
+        <details>
+        <summary className="subhead">Ver mapa e detalhes da infraestrutura</summary>
         <ol className="infra-flow" aria-label="Mapa da infraestrutura" data-reveal>
           <li className="infra-stage">
             <h3>Frontends</h3>
-            <p className="infra-sub">SPAs publicadas na Vercel</p>
-            <ul className="infra-items">
+            <p className="text-[.88rem] text-[var(--muted)]">SPAs publicadas na Vercel</p>
+            <ul className="mt-2 grid gap-2">
               <li className="infra-item">
                 <TechLogo tech="vercel" size={20} decorative />
                 Vercel
@@ -66,8 +69,8 @@ export function Infrastructure() {
 
           <li className="infra-stage">
             <h3>Nginx</h3>
-            <p className="infra-sub">Reverse proxy e TLS</p>
-            <ul className="infra-items">
+            <p className="text-[.88rem] text-[var(--muted)]">Reverse proxy e TLS</p>
+            <ul className="mt-2 grid gap-2">
               <li className="infra-item">
                 <TechLogo tech="nginx" size={20} decorative />
                 Ponto único de entrada
@@ -86,19 +89,20 @@ export function Infrastructure() {
 
           <li className="infra-stage infra-stage-main">
             <h3>VM de aplicações</h3>
-            <p className="infra-sub">Docker · limites por container</p>
-            <ul className="infra-items">
+            <p className="text-[.88rem] text-[var(--muted)]">Oracle Cloud · Docker e Compose</p>
+            <ul className="mt-2 grid gap-2">
+              <li className="infra-item"><TechLogo tech="oraclecloud" size={20} decorative />Oracle Cloud · VM de aplicação</li>
               <li className="infra-item">
                 <TechLogo tech="java" size={20} decorative />
-                AgroGestor API
+                AgroGestor API · 400 MiB RAM / 800 MiB com swap · unless-stopped
               </li>
               <li className="infra-item">
                 <TechLogo tech="dotnet" size={20} decorative />
-                CtOperacional API
+                CtOperacional API · 256 MiB RAM / 512 MiB com swap · unless-stopped
               </li>
               <li className="infra-item">
                 <TechLogo tech="nodejs" size={20} decorative />
-                Controle de Insumos API
+                Controle de Insumos API · 256 MiB RAM / 512 MiB com swap · always
               </li>
             </ul>
           </li>
@@ -110,19 +114,22 @@ export function Infrastructure() {
 
           <li className="infra-stage">
             <h3>VM de dados</h3>
-            <p className="infra-sub">Bancos separados da aplicação</p>
-            <ul className="infra-items">
+            <p className="text-[.88rem] text-[var(--muted)]">Oracle Cloud · Docker e manutenção</p>
+            <ul className="mt-2 grid gap-2">
+              <li className="infra-item"><TechLogo tech="oraclecloud" size={20} decorative />Oracle Cloud · VM de dados</li>
               <li className="infra-item">
                 <TechLogo tech="mariadb" size={20} decorative />
-                MariaDB
+                MariaDB 11 · 450 MiB RAM / ~900 MiB com swap · unless-stopped
               </li>
               <li className="infra-item">
                 <TechLogo tech="mongodb" size={20} decorative />
-                MongoDB
+                MongoDB 8 · 400 MiB RAM / 800 MiB com swap · unless-stopped
               </li>
             </ul>
           </li>
         </ol>
+
+        <p className="section-lead mt-4 text-[1.12rem] text-[var(--ink-soft)]">As APIs usam redes bridge e portas 3000, 3001 e 3002 vinculadas a 127.0.0.1. O Nginx recebe conexões nas portas 80 e 443; os bancos comunicam-se internamente com as APIs. A VM de dados registra mais de três meses de atividade contínua e executa rotinas de logs, limpeza e manutenção de disco.</p>
 
         <ul className="pillars">
           {pillars.map((pillar) => (
@@ -136,7 +143,8 @@ export function Infrastructure() {
           ))}
         </ul>
 
-        <h3 className="subhead">Do commit ao ar</h3>
+        </details>
+        <h3 className="subhead">Como uma atualização chega ao ar</h3>
         <FlowExplorer nodes={pipeline} label="Pipeline de deploy" initialId="actions" />
       </div>
     </section>

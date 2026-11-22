@@ -4,14 +4,14 @@ import { Icon } from './Icons';
 export function Contact() {
   return (
     <section id="contato" className="section" aria-labelledby="contato-titulo">
-      <div className="container">
+      <div className="mx-auto w-[min(1160px,calc(100%_-_2.5rem))] max-[600px]:w-[calc(100%_-_2rem)] max-[360px]:w-[calc(100%_-_1.5rem)]">
         <div className="cta" data-reveal>
           <p className="eyebrow">
             <span>05</span> Contato
           </p>
-          <h2 id="contato-titulo">Vamos conversar?</h2>
-          <p className="section-lead">
-            Gostou de algum projeto? Veja o código no GitHub ou me chame pelo LinkedIn.
+          <h2 id="contato-titulo">Vamos construir algo útil?</h2>
+          <p className="section-lead mt-4 text-[1.12rem] text-[var(--ink-soft)]">
+            Procura alguém que enxergue o produto como um todo? Conheça meus projetos no GitHub ou vamos conversar pelo LinkedIn.
           </p>
 
           <div className="cta-actions">

@@ -5,15 +5,15 @@ import type { CSSVars, Stat, TechKey } from '../types';
 import { Icon } from './Icons';
 import { TechLogo } from './TechLogo';
 
-const innerRing: TechKey[] = ['react', 'typescript', 'vite'];
-const outerRing: TechKey[] = ['springboot', 'dotnet', 'fastify', 'docker', 'mariadb'];
+const innerRing: TechKey[] = ['react', 'typescript', 'vite', 'springboot'];
+const outerRing: TechKey[] = ['java', 'dotnet', 'fastify', 'docker', 'mariadb'];
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSVars;
 
 function StatItem({ stat }: { stat: Stat }) {
   const value = useCountUp(stat.value);
   return (
-    <div className="stat">
+    <div className="stat flex flex-col-reverse max-[600px]:pl-[.65rem] border-l-2 border-[var(--accent)] pl-4">
       <dt>{stat.label}</dt>
       <dd>
         <span aria-hidden="true">{value}</span>
@@ -35,7 +35,7 @@ function OrbitRing({ items, radius, duration, reverse = false }: OrbitRingProps)
     <div className={`orbit-ring${reverse ? ' is-reverse' : ''}`} style={{ '--r': radius, '--dur': duration } as CSSVars}>
       {items.map((tech, index) => (
         <div className="orbit-item" key={tech} style={{ '--a': `${(360 / items.length) * index}deg` } as CSSVars}>
-          <div className="orbit-tile">
+            <div className={`orbit-tile orbit-tile-${tech}`}>
             <TechLogo tech={tech} size={30} decorative />
           </div>
         </div>
@@ -51,7 +51,7 @@ export function Hero() {
 
   return (
     <section id="inicio" className="hero" aria-labelledby="hero-titulo">
-      <div className="container hero-grid">
+      <div className="mx-auto w-[min(1160px,calc(100%_-_2.5rem))] max-[600px]:w-[calc(100%_-_2rem)] max-[360px]:w-[calc(100%_-_1.5rem)] hero-grid">
         <div className="hero-copy">
           <p className="hero-tag rise" style={delay(0)}>
             <span className="pulse-dot" aria-hidden="true" />
@@ -70,14 +70,14 @@ export function Hero() {
             <span className="sr-only">{fullPhrase}</span>
           </p>
 
-          <p className="lead rise" style={delay(300)}>
+          <p className="mt-4 max-w-[36rem] text-[1.15rem] max-[600px]:text-[1.05rem] text-[var(--ink-soft)] rise" style={delay(300)}>
             {profile.headline}
           </p>
-          <p className="hero-summary rise" style={delay(380)}>
+          <p className="mt-3 max-w-[36rem] text-[var(--muted)] rise" style={delay(380)}>
             {profile.summary}
           </p>
 
-          <div className="hero-actions rise" style={delay(460)}>
+          <div className="hero-actions mt-8 flex flex-wrap gap-3 max-[600px]:grid max-[600px]:grid-cols-2 rise" style={delay(460)}>
             <a className="btn btn-primary" href="#projetos">
               Ver projetos
               <Icon name="arrow" size={18} />
@@ -94,7 +94,7 @@ export function Hero() {
             </a>
           </div>
 
-          <dl className="stats rise" style={delay(560)}>
+          <dl className="mt-10 grid max-w-[34rem] grid-cols-3 gap-4 max-[600px]:mt-8 max-[600px]:gap-2 rise" style={delay(560)}>
             {profile.stats.map((stat) => (
               <StatItem key={stat.label} stat={stat} />
             ))}

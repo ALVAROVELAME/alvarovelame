@@ -13,26 +13,26 @@ export const profile: Profile = {
   name: 'Alvaro Velame',
   role: 'Desenvolvedor Full Stack',
   headline:
-    'Do painel em React à API em produção: interfaces acessíveis, backends seguros e deploy automatizado.',
+    'Transformo necessidades reais em aplicações web: da interface e das regras de negócio à API, aos dados e ao deploy.',
   summary:
-    'Três sistemas completos, cada um com frontend em React + TypeScript e uma API própria em uma stack diferente: Java, C# e Node.js.',
-  rotatingWords: ['sistemas completos', 'APIs seguras', 'interfaces acessíveis', 'pipelines de deploy'],
+    'Desenvolvo com React, Java, C# e Node.js, cuidando da integração entre as camadas, dos testes e da infraestrutura que mantém cada serviço no ar.',
+  rotatingWords: ['aplicações completas', 'APIs e integrações', 'interfaces acessíveis', 'soluções para problemas reais'],
   github: 'https://github.com/ALVAROVELAME',
   linkedin: 'https://www.linkedin.com/in/alvaro-velame/',
   stats: [
-    { value: 3, label: 'sistemas completos' },
+    { value: 3, label: 'projetos de aplicações' },
     { value: 6, label: 'repositórios' },
     { value: 3, label: 'stacks de backend' },
   ],
   principles: [
     {
-      title: 'Acessibilidade de verdade',
+      title: 'Experiência para pessoas',
       description:
         'Contraste forte, navegação por teclado, ARIA, suporte a leitores de tela e respeito às preferências do sistema.',
       icon: 'accessibility',
     },
     {
-      title: 'Segurança desde o início',
+      title: 'Cuidado com os dados',
       description:
         'JWT, senhas com hash, validação de entrada, dados isolados por usuário e documentos de privacidade alinhados à LGPD.',
       icon: 'shield',
@@ -44,7 +44,7 @@ export const profile: Profile = {
       icon: 'zap',
     },
     {
-      title: 'Qualidade comprovada',
+      title: 'Qualidade na prática',
       description:
         'TypeScript estrito, ESLint, documentação com Swagger e testes automatizados nas APIs em .NET e Node.js.',
       icon: 'check',

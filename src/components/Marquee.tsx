@@ -6,7 +6,7 @@ export function Marquee() {
     <div className="marquee" role="region" aria-label="Tecnologias que utilizo">
       <div className="marquee-track">
         {[0, 1].map((copy) => (
-          <ul className="marquee-list" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+          <ul className="flex gap-4 pr-4" key={copy} aria-hidden={copy === 1 ? true : undefined}>
             {marqueeTechs.map((tech) => (
               <li key={tech}>
                 <TechLogo tech={tech} size={24} label />

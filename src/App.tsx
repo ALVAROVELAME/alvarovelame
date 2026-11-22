@@ -16,7 +16,7 @@ export default function App() {
 
   return (
     <>
-      <div className="bg-decor" aria-hidden="true">
+      <div className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden" aria-hidden="true">
         <div className="bg-grid" />
         <div className="blob blob-a" />
         <div className="blob blob-b" />
