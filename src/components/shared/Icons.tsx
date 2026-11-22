@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconName } from '../types';
+import type { IconName } from '../../types';
 
 type StrokeIconName = Exclude<IconName, 'github' | 'linkedin'>;
 

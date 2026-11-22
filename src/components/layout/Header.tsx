@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { NAV_ITEMS } from '../data/profile';
-import { useScrollProgress } from '../hooks/useScrollProgress';
-import { useScrollSpy } from '../hooks/useScrollSpy';
-import type { Theme } from '../hooks/useTheme';
-import type { CSSVars } from '../types';
-import { Icon } from './Icons';
+import { NAV_ITEMS } from '../../data/portfolio/profile';
+import { useScrollProgress } from '../../hooks/navigation/useScrollProgress';
+import { useScrollSpy } from '../../hooks/navigation/useScrollSpy';
+import type { Theme } from '../../hooks/useTheme';
+import type { CSSVars } from '../../types';
+import { Icon } from '../shared/Icons';
 
 const NAV_IDS = NAV_ITEMS.map((item) => item.id);
 

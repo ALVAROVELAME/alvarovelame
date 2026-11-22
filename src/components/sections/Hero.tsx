@@ -1,9 +1,9 @@
-import { profile } from '../data/profile';
-import { useCountUp } from '../hooks/useCountUp';
-import { useTypewriter } from '../hooks/useTypewriter';
-import type { CSSVars, Stat, TechKey } from '../types';
-import { Icon } from './Icons';
-import { TechLogo } from './TechLogo';
+import { profile } from '../../data/portfolio/profile';
+import { useCountUp } from '../../hooks/animation/useCountUp';
+import { useTypewriter } from '../../hooks/animation/useTypewriter';
+import type { CSSVars, Stat, TechKey } from '../../types';
+import { Icon } from '../shared/Icons';
+import { TechLogo } from '../shared/TechLogo';
 
 const innerRing: TechKey[] = ['react', 'typescript', 'vite', 'springboot'];
 const outerRing: TechKey[] = ['java', 'dotnet', 'fastify', 'docker', 'mariadb'];

@@ -1,5 +1,5 @@
-import { marqueeTechs } from '../data/tech';
-import { TechLogo } from './TechLogo';
+import { marqueeTechs } from '../../data/technology/tech';
+import { TechLogo } from '../shared/TechLogo';
 
 export function Marquee() {
   return (

@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { projects } from '../data/projects';
-import { spotlight } from '../hooks/spotlight';
-import type { CSSVars, Project, ProjectStack } from '../types';
-import { FlowExplorer } from './FlowExplorer';
-import { Icon } from './Icons';
+import { projects } from '../../data/portfolio/projects';
+import { spotlight } from '../../utils/spotlight';
+import type { CSSVars, Project, ProjectStack } from '../../types';
+import { FlowExplorer } from '../shared/FlowExplorer';
+import { Icon } from '../shared/Icons';
 import { ProjectPreview } from './ProjectMockups';
-import { TechLogo } from './TechLogo';
+import { TechLogo } from '../shared/TechLogo';
 
 const stackGroups: Array<[keyof ProjectStack, string]> = [
   ['backend', 'Backend e API'],

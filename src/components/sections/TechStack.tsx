@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { projects } from '../data/projects';
-import { techKeys, techs } from '../data/tech';
-import { spotlight } from '../hooks/spotlight';
-import type { CSSVars, TechCategory } from '../types';
-import { TechLogo } from './TechLogo';
+import { projects } from '../../data/portfolio/projects';
+import { techKeys, techs } from '../../data/technology/tech';
+import { spotlight } from '../../utils/spotlight';
+import type { CSSVars, TechCategory } from '../../types';
+import { TechLogo } from '../shared/TechLogo';
 
 type Filter = 'Todas' | TechCategory;
 

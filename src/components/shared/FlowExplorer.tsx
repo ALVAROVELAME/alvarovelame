@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import type { CSSVars, FlowNode } from '../types';
+import type { CSSVars, FlowNode } from '../../types';
 import { Icon } from './Icons';
 import { TechLogo } from './TechLogo';
 

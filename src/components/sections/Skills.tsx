@@ -1,6 +1,6 @@
-import { skillGroups } from '../data/skills';
-import { Icon } from './Icons';
-import { TechLogo } from './TechLogo';
+import { skillGroups } from '../../data/technology/skills';
+import { Icon } from '../shared/Icons';
+import { TechLogo } from '../shared/TechLogo';
 
 export function Skills() {
   return (

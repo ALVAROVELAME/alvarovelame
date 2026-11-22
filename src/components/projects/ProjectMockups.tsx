@@ -1,4 +1,4 @@
-import type { CSSVars, Project } from '../types';
+import type { CSSVars, Project } from '../../types';
 
 function AgroMock() {
   const bars = [92, 78, 64, 51, 38];

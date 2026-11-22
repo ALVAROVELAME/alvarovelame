@@ -1,4 +1,4 @@
-import type { Project } from '../types';
+import type { Project } from '../../types';
 
 // TODO: para usar capturas reais, salve em public/projetos/ e preencha `screenshot` (ex.: '/projetos/agrogestor.png').
 export const projects: Project[] = [

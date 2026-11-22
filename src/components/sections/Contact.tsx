@@ -1,5 +1,5 @@
-import { profile } from '../data/profile';
-import { Icon } from './Icons';
+import { profile } from '../../data/portfolio/profile';
+import { Icon } from '../shared/Icons';
 
 export function Contact() {
   return (

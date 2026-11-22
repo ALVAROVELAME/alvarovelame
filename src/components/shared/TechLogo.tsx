@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { HTMLAttributes } from 'react';
-import { techs } from '../data/tech';
-import type { CSSVars, TechKey } from '../types';
+import { techs } from '../../data/technology/tech';
+import type { CSSVars, TechKey } from '../../types';
 
 interface TechLogoProps {
   tech: TechKey;

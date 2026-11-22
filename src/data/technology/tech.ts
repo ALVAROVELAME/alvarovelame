@@ -1,4 +1,4 @@
-import type { Tech, TechKey } from '../types';
+import type { Tech, TechKey } from '../../types';
 
 const si = (slug: string): string => `https://cdn.simpleicons.org/${slug}`;
 const dev = (name: string): string =>

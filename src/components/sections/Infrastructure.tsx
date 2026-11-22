@@ -1,9 +1,9 @@
-import { infrastructure, pipeline } from '../data/infra';
-import { spotlight } from '../hooks/spotlight';
-import type { IconName } from '../types';
-import { FlowExplorer } from './FlowExplorer';
-import { Icon } from './Icons';
-import { TechLogo } from './TechLogo';
+import { infrastructure, pipeline } from '../../data/portfolio/infra';
+import { spotlight } from '../../utils/spotlight';
+import type { IconName } from '../../types';
+import { FlowExplorer } from '../shared/FlowExplorer';
+import { Icon } from '../shared/Icons';
+import { TechLogo } from '../shared/TechLogo';
 
 const pillars: Array<{ icon: IconName; title: string; text: string }> = [
   {

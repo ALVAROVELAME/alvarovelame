@@ -1,6 +1,6 @@
-import { profile } from '../data/profile';
-import { spotlight } from '../hooks/spotlight';
-import { Icon } from './Icons';
+import { profile } from '../../data/portfolio/profile';
+import { spotlight } from '../../utils/spotlight';
+import { Icon } from '../shared/Icons';
 
 export function About() {
   return (

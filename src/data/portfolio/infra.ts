@@ -1,4 +1,4 @@
-import type { FlowNode } from '../types';
+import type { FlowNode } from '../../types';
 
 export const infrastructure: FlowNode[] = [
   { id: 'entrada', name: 'Entrada', role: 'HTTPS', icon: 'lock', tech: ['nginx', 'letsencrypt'], title: 'Uma entrada segura para as APIs', description: 'O Nginx recebe a requisição e a encaminha para a API certa. O Certbot renova os certificados HTTPS automaticamente.', points: ['Portas públicas 80 e 443', 'Certificados renovados automaticamente', 'Interfaces hospedadas na Vercel a partir do GitHub'] },

@@ -1,4 +1,4 @@
-import type { NavItem, Profile } from '../types';
+import type { NavItem, Profile } from '../../types';
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'inicio', label: 'Início' },

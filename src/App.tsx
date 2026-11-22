@@ -1,13 +1,13 @@
-import { About } from './components/About';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Infrastructure } from './components/Infrastructure';
-import { Marquee } from './components/Marquee';
-import { Projects } from './components/Projects';
-import { TechStack } from './components/TechStack';
-import { useReveal } from './hooks/useReveal';
+import { About } from './components/sections/About';
+import { Contact } from './components/sections/Contact';
+import { Footer } from './components/layout/Footer';
+import { Header } from './components/layout/Header';
+import { Hero } from './components/sections/Hero';
+import { Infrastructure } from './components/sections/Infrastructure';
+import { Marquee } from './components/sections/Marquee';
+import { Projects } from './components/projects/Projects';
+import { TechStack } from './components/sections/TechStack';
+import { useReveal } from './hooks/animation/useReveal';
 import { useTheme } from './hooks/useTheme';
 
 export default function App() {
