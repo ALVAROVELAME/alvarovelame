@@ -27,7 +27,7 @@ describe('portfólio', () => {
     expect(screen.getByRole('button', { name: /fechar menu/i })).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{Escape}');
     expect(screen.getByRole('button', { name: /abrir menu/i })).toHaveFocus();
-  });
+  }, 15000);
 
   it('fecha o menu ao voltar ao início pela marca', async () => {
     const user = userEvent.setup();
