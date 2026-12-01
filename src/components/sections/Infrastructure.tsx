@@ -42,7 +42,7 @@ export function Infrastructure() {
           </p>
         </header>
 
-        <FlowExplorer nodes={infrastructure} label="Caminho de uma requisição" initialId="cloud" />
+        <FlowExplorer nodes={infrastructure} label="Caminho de uma requisição" initialId="cloud" squareCardsOnMobile />
 
         <details>
         <summary className="subhead">Ver mapa e detalhes da infraestrutura</summary>
@@ -145,7 +145,7 @@ export function Infrastructure() {
 
         </details>
         <h3 className="subhead">Como uma atualização chega ao ar</h3>
-        <FlowExplorer nodes={pipeline} label="Pipeline de deploy" initialId="actions" />
+        <FlowExplorer nodes={pipeline} label="Pipeline de deploy" initialId="actions" squareCardsOnMobile />
       </div>
     </section>
   );

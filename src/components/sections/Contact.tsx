@@ -25,6 +25,12 @@ export function Contact() {
               linkedin.com/in/alvaro-velame
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
+            <a className="btn btn-ghost" href={`${import.meta.env.BASE_URL}curriculos/alvaro-velame-curriculo.pdf`} download>
+              Baixar currículo (PDF)
+            </a>
+            <a className="btn btn-ghost" href={`${import.meta.env.BASE_URL}curriculos/alvaro-velame-curriculo.docx`} download>
+              Baixar currículo (Word)
+            </a>
           </div>
         </div>
       </div>

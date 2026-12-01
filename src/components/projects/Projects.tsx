@@ -1,3 +1,4 @@
+import { revealResult } from '../../utils/revealResult';
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { projects } from '../../data/portfolio/projects';
@@ -66,6 +67,7 @@ function ProjectPanel({ project }: { project: Project }) {
         <FlowExplorer
           key={project.id}
           nodes={project.architecture}
+          squareCardsOnMobile
           initialId={project.featuredNodeId}
           label={`Arquitetura do ${project.name}`}
         />
@@ -100,6 +102,7 @@ function ProjectPanel({ project }: { project: Project }) {
 
 export function Projects() {
   const [activeId, setActiveId] = useState<string>(projects[0]?.id ?? '');
+  const [position, setPosition] = useState(0);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const active = projects.find((project) => project.id === activeId) ?? projects[0];
 
@@ -117,6 +120,7 @@ export function Projects() {
       const target = projects[next];
       if (target) {
         setActiveId(target.id);
+        setPosition(next);
         tabRefs.current[target.id]?.focus();
       }
     }
@@ -135,7 +139,20 @@ export function Projects() {
           </p>
         </header>
 
-        <div className="tabs" role="tablist" aria-label="Projetos" data-reveal>
+        <div className="project-dots" aria-hidden="true">
+          {projects.map((project, index) => (
+            <span key={project.id} data-current={index === position} />
+          ))}
+        </div>
+        <div className="tabs" role="tablist" aria-label="Projetos" data-reveal
+          onScroll={({ currentTarget: track }) => {
+            const travel = track.scrollWidth - track.clientWidth;
+            if (travel > 0) {
+              const progress = Math.max(0, Math.min(1, track.scrollLeft / travel));
+              setPosition(Math.round(progress * (projects.length - 1)));
+            }
+          }}
+        >
           {projects.map((project, index) => {
             const selected = project.id === active.id;
             const logos = [project.stack.frontend[0], project.stack.backend[0], project.stack.data[0]].filter(
@@ -155,7 +172,11 @@ export function Projects() {
                 tabIndex={selected ? 0 : -1}
                 className="tab spot"
                 style={{ '--p-accent': project.accent } as CSSVars}
-                onClick={() => setActiveId(project.id)}
+                onClick={() => {
+                  setPosition(index);
+                  setActiveId(project.id);
+                  revealResult(() => document.getElementById(`painel-${project.id}`));
+                }}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 onPointerMove={spotlight}
               >
@@ -176,7 +197,7 @@ export function Projects() {
           })}
         </div>
 
-        <ProjectPanel key={active.id} project={active} />
+        <ProjectPanel project={active} />
       </div>
     </section>
   );

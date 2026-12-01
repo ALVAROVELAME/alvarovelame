@@ -10,6 +10,7 @@ import { FlowExplorer } from '../src/components/shared/FlowExplorer';
 import { TechLogo } from '../src/components/shared/TechLogo';
 import { projects } from '../src/data/portfolio/projects';
 import { infrastructure } from '../src/data/portfolio/infra';
+import { Header } from '../src/components/layout/Header';
 
 describe('portfólio', () => {
   it('apresenta as seções, links e permite alternar e salvar o tema', async () => {
@@ -26,6 +27,14 @@ describe('portfólio', () => {
     expect(screen.getByRole('button', { name: /fechar menu/i })).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{Escape}');
     expect(screen.getByRole('button', { name: /abrir menu/i })).toHaveFocus();
+  });
+
+  it('fecha o menu ao voltar ao início pela marca', async () => {
+    const user = userEvent.setup();
+    render(<Header theme="light" onToggleTheme={() => {}} />);
+    await user.click(screen.getByRole('button', { name: /abrir menu/i }));
+    await user.click(screen.getByRole('link', { name: /alvaro velame — ir para o início/i }));
+    expect(screen.getByRole('button', { name: /abrir menu/i })).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('alterna projetos por clique e teclado, mantendo status e painel acessíveis', async () => {

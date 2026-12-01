@@ -15,6 +15,8 @@ Entre as funcionalidades estão:
 - Abas de projetos com navegação por teclado e detalhes de arquitetura e stack.
 - Exploradores interativos para etapas de arquitetura e de deploy.
 - Filtro de tecnologias por categoria, com indicação dos projetos em que são utilizadas.
+- Download do currículo em PDF pela apresentação e em PDF ou Word compatível com ATS pela seção de contato.
+- Indicadores de posição das abas de projetos em telas menores e apresentação dos resultados selecionados em telas maiores.
 - Tema claro ou escuro, salvo no navegador, e preferência por movimento reduzido.
 - Menu responsivo, link para saltar ao conteúdo, indicadores de foco e nomes acessíveis para controles.
 - Animações, indicadores de rolagem e alternativas textuais para logos e imagens indisponíveis.
@@ -101,7 +103,9 @@ src/
 ├── App.tsx           # Composição da página
 └── main.tsx          # Ponto de entrada React
 tests/                # Configuração e testes automatizados
-public/               # Arquivos públicos estáticos
+public/
+├── curriculos/       # Currículos disponíveis para download em PDF e Word
+└── favicon.svg       # Ícone do site
 ```
 
 ## Manutenção do conteúdo
@@ -113,6 +117,7 @@ public/               # Arquivos públicos estáticos
 - **Textos e composição das seções:** consulte `src/components/sections/` e `src/App.tsx`.
 - **Tema e estilos:** os tokens de cores, animações e regras globais ficam em `src/styles/global.css`; classes utilitárias Tailwind também são usadas diretamente nos componentes. O Preflight do Tailwind não é importado, pois o projeto mantém seu próprio CSS de base.
 - **Metadados, favicon e fontes:** consulte `index.html` e `public/favicon.svg`.
+- **Currículos:** substitua `public/curriculos/alvaro-velame-curriculo.pdf` e `public/curriculos/alvaro-velame-curriculo.docx` para atualizar os downloads. Se os nomes mudarem, atualize também os links em `src/components/sections/Hero.tsx` e `src/components/sections/Contact.tsx`. Os links usam a URL base configurada pelo Vite.
 
 O tema é armazenado na chave `portfolio:tema` do `localStorage`. Se não houver preferência salva, o site usa a preferência de cores do sistema quando disponível.
 

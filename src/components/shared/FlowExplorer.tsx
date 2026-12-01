@@ -1,3 +1,4 @@
+import { revealResult } from "../../utils/revealResult";
 import { useId, useState } from 'react';
 import type { CSSVars, FlowNode } from '../../types';
 import { Icon } from './Icons';
@@ -8,9 +9,10 @@ interface FlowExplorerProps {
   label: string;
   initialId?: string;
   accent?: string;
+  squareCardsOnMobile?: boolean;
 }
 
-export function FlowExplorer({ nodes, label, initialId, accent }: FlowExplorerProps) {
+export function FlowExplorer({ nodes, label, initialId, accent, squareCardsOnMobile }: FlowExplorerProps) {
   const detailId = useId();
   const [selectedId, setSelectedId] = useState<string>(initialId ?? nodes[0]?.id ?? '');
   const selected = nodes.find((node) => node.id === selectedId) ?? nodes[0];
@@ -21,9 +23,9 @@ export function FlowExplorer({ nodes, label, initialId, accent }: FlowExplorerPr
 
   return (
     <div className="flow" style={style}>
-      <p className="mb-[.9rem] text-[.9rem] text-[var(--muted)]">Clique em cada etapa para ver os detalhes.</p>
+      <p className="flow-hint mb-[.9rem] text-[.9rem] text-[var(--muted)]">Clique em cada etapa para ver os detalhes.</p>
 
-      <ol className="flow-track" aria-label={label}>
+      <ol className={squareCardsOnMobile ? 'flow-track flow-track-square' : 'flow-track'} aria-label={label}>
         {nodes.map((node, index) => (
           <li className="flow-item" key={node.id}>
             <button
@@ -31,7 +33,7 @@ export function FlowExplorer({ nodes, label, initialId, accent }: FlowExplorerPr
               className="flow-node"
               aria-pressed={node.id === selected.id}
               aria-controls={detailId}
-              onClick={() => setSelectedId(node.id)}
+              onClick={() => { setSelectedId(node.id); revealResult(() => document.getElementById(detailId)); }}
             >
               <span className="font-[family-name:var(--font-mono)] text-[.72rem] text-[var(--muted)]" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}

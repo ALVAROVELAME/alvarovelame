@@ -64,8 +64,9 @@ export function Hero() {
 
           <p className="hero-line rise" style={delay(200)}>
             <span aria-hidden="true">
-              Eu construo <span className="typed">{typed}</span>
-              <span className="caret" />
+              <span className="mobile-intro">Eu construo {profile.rotatingWords[0]}.</span>
+              <span className="animated-intro">Eu construo <span className="typed">{typed}</span>
+              <span className="caret" /></span>
             </span>
             <span className="sr-only">{fullPhrase}</span>
           </p>
@@ -81,6 +82,9 @@ export function Hero() {
             <a className="btn btn-primary" href="#projetos">
               Ver projetos
               <Icon name="arrow" size={18} />
+            </a>
+            <a className="btn btn-ghost max-[600px]:col-span-2" href={`${import.meta.env.BASE_URL}curriculos/alvaro-velame-curriculo.pdf`} download>
+              Baixar currículo (PDF)
             </a>
             <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noopener noreferrer">
               <Icon name="github" size={18} />

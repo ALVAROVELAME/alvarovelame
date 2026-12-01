@@ -1,3 +1,4 @@
+import { revealResult } from "../../utils/revealResult";
 import { useState } from 'react';
 import { projects } from '../../data/portfolio/projects';
 import { techKeys, techs } from '../../data/technology/tech';
@@ -34,14 +35,14 @@ export function TechStack() {
           </p>
         </header>
 
-        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria" data-reveal>
+        <div className="filter-buttons mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria" data-reveal>
           {filters.map((item) => (
             <button
               key={item}
               type="button"
               className="filter"
               aria-pressed={filter === item}
-              onClick={() => setFilter(item)}
+              onClick={() => { setFilter(item); revealResult(() => document.querySelector(".tech-grid")); }}
             >
               {item}
             </button>
@@ -52,7 +53,7 @@ export function TechStack() {
           {visible.length} tecnologias exibidas
         </p>
 
-        <ul className="tech-grid" key={filter}>
+        <ul className="tech-grid">
           {visible.map(({ key, tech, usedIn }, index) => (
             <li
               key={key}
